@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+Каталог книг
+{% endblock %}
+
+{% block content %}
+
+<h2>Добавить книгу</h2>
+<form action="{{ url_for('add_book') }}" method="POST">
+    <input type="text" name="title" placeholder="Название книги" required>
+    <input type="text" name="author" placeholder="Автор" required>
+    <input type="number" name="year" placeholder="Год">
+    <input type="text" name="genre" placeholder="Жанр">
+    <textarea name="description" placeholder="Описание книги"></textarea>
+    <button>Добавить книгу</button>
+</form>
+
+<h2>Каталог</h2>
+
+<div class="books">
+    {% for book in books %}
+    <div class="card">
+        <h3>Название книги: {{ book.title }}</h3>
+        <p><b>Автор:</b> {{ book.author }}</p>
+        <p><b>Год:</b> {{ book.year }}</p>
+        <p><b>Жанр:</b> {{ book.genre }}</p>
+        <p><b>Описание книги:</b> {{ book.description }}</p>
+        <form action="{{ url_for('delete_book', book_id=book.id) }}" method="POST">
+
+            <button class="delete">
+                Удалить
+            </button>
+        </form>
+    </div>
+    {% else %}
+    <p>Книг пока что нет.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
